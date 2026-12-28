@@ -1,8 +1,8 @@
-# Telegram Grammar Corrector Bot
+# Korean Grammar Corrector
 
-A Telegram bot that watches one chat and replies to messages containing grammar or spelling mistakes with a corrected version. Corrections come from Google's Gemini API. If a message is already correct, the bot stays silent.
+A Telegram bot for Korean text. It watches one chat and replies to messages containing grammar or spelling mistakes with a corrected version. Corrections come from Google's Gemini API. If a message is already correct, the bot stays silent.
 
-The prompt asks Gemini to fix only real errors (grammar, spelling, punctuation, tense, sentence structure) and to keep the original wording and style. It includes examples in English and Korean.
+The prompt asks Gemini to fix only real errors (grammar, spelling, punctuation, tense, sentence structure) and to keep the original wording and style. For Korean, it also tells the model not to alter valid spacing, politeness level or word choice.
 
 ## Requirements
 
@@ -14,8 +14,8 @@ The prompt asks Gemini to fix only real errors (grammar, spelling, punctuation, 
 ## Setup
 
 ```bash
-git clone https://github.com/AynamMohammadarazi/Telegram-GrammerCorrector-Bot.git
-cd Telegram-GrammerCorrector-Bot
+git clone https://github.com/AynamMohammadarazi/korean-grammar-corrector.git
+cd korean-grammar-corrector
 python -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -48,13 +48,13 @@ python src/main.py
 
 Send `/start` to the bot to check that it is online, then post a message in the target chat:
 
-> **You:** I goes to school yesterday.
+> **You:** 저는 어제 학교에 가요.
 >
-> **Bot:** I went to school yesterday.
+> **Bot:** 저는 어제 학교에 갔어요.
 
 ## Notes
 
-- The model is set in `src/utils.py` (`gemini-2.0-flash`). If Google no longer offers it, replace it with a current Gemini model.
+- The model is set in `src/utils.py` (`gemini-3.8-flash`). Google retires older models over time, so check the [model list](https://ai.google.dev/gemini-api/docs/models) if requests start failing.
 - Messages in the target chat are sent to the Gemini API and written to the console log.
 - Telethon creates a `bot.session` file on first run. Like `.env`, it grants access to your bot, so keep it private. Both are ignored by git.
 
