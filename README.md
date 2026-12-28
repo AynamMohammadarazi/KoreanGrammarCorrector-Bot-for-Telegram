@@ -14,8 +14,8 @@ The prompt asks Gemini to fix only real errors (grammar, spelling, punctuation, 
 ## Setup
 
 ```bash
-git clone https://github.com/AynamMohammadarazi/korean-grammar-corrector.git
-cd korean-grammar-corrector
+git clone https://github.com/AynamMohammadarazi/KoreanGrammerCorrector-Bot-for-Telegram.git
+cd KoreanGrammerCorrector-Bot-for-Telegram
 python -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
