@@ -1,0 +1,12 @@
+# Secrets
+.env
+
+# Telethon login session
+*.session
+*.session-journal
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
